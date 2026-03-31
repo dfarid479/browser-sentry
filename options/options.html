@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Browser Sentry — Settings</title>
+  <style>
+    :root {
+      --bg: #0f1117; --bg-card: #1a1d27; --border: #2a2e42;
+      --text: #e2e8f0; --text-muted: #8892a4; --accent: #4f8ef7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; max-width: 640px; margin: 0 auto; padding: 32px 24px; }
+    h1 { font-size: 20px; font-weight: 700; margin-bottom: 24px; }
+    h2 { font-size: 14px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; margin-top: 28px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .row:last-child { border-bottom: none; }
+    .row-label { font-size: 13px; }
+    .row-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+    input[type=range] { width: 120px; accent-color: var(--accent); }
+    input[type=text], textarea { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--text); font-size: 12px; padding: 6px 8px; width: 100%; }
+    textarea { height: 80px; resize: vertical; font-family: monospace; }
+    .range-val { font-size: 12px; color: var(--accent); min-width: 28px; text-align: right; }
+    .save-btn { background: var(--accent); border: none; border-radius: 6px; color: #fff; cursor: pointer; font-size: 14px; font-weight: 600; padding: 10px 24px; margin-top: 24px; }
+    .save-btn:hover { opacity: 0.9; }
+    .toast { display: none; color: #22c55e; font-size: 13px; margin-left: 12px; }
+    .toast.show { display: inline; }
+  </style>
+</head>
+<body>
+  <h1>Browser Sentry Settings</h1>
+
+  <h2>Scan Surfaces</h2>
+  <div class="card">
+    <div class="row">
+      <div><div class="row-label">DOM Text Nodes</div><div class="row-desc">Scan visible page text</div></div>
+      <input type="checkbox" id="scanDomText">
+    </div>
+    <div class="row">
+      <div><div class="row-label">Inline Scripts</div><div class="row-desc">Scan &lt;script&gt; blocks embedded in the page</div></div>
+      <input type="checkbox" id="scanInlineScripts">
+    </div>
+    <div class="row">
+      <div><div class="row-label">External Scripts</div><div class="row-desc">Fetch and scan src= script files (up to 10 per page)</div></div>
+      <input type="checkbox" id="scanExternalScripts">
+    </div>
+    <div class="row">
+      <div><div class="row-label">Web Storage</div><div class="row-desc">Scan localStorage and sessionStorage</div></div>
+      <input type="checkbox" id="scanWebStorage">
+    </div>
+    <div class="row">
+      <div><div class="row-label">Entropy Scanning</div><div class="row-desc">Flag high-entropy strings without a named pattern</div></div>
+      <input type="checkbox" id="enableEntropyScanning">
+    </div>
+  </div>
+
+  <h2>Entropy Threshold</h2>
+  <div class="card">
+    <div class="row">
+      <div><div class="row-label">Minimum entropy to flag</div><div class="row-desc">Higher = fewer false positives. Range: English text ~4.0, API keys ~5.0–5.5, random Base64 ~6.0</div></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <input type="range" id="entropyThreshold" min="3.5" max="6.5" step="0.1">
+        <span class="range-val" id="entropyVal">4.5</span>
+      </div>
+    </div>
+  </div>
+
+  <h2>Whitelisted Domains</h2>
+  <div class="card">
+    <div class="row-desc" style="margin-bottom:8px">One domain per line. Scanning is skipped entirely on these domains.</div>
+    <textarea id="whitelistedDomains" placeholder="docs.stripe.com&#10;developer.github.com"></textarea>
+  </div>
+
+  <button class="save-btn" id="saveBtn">Save Settings</button>
+  <span class="toast" id="toast">Saved!</span>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

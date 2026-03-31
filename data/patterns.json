@@ -1,0 +1,602 @@
+[
+  {
+    "id": "aws_access_key",
+    "name": "AWS Access Key ID",
+    "severity": "CRITICAL",
+    "regex": "(AKIA|ABIA|ACCA|ASIA)[A-Z0-9]{16}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": [
+      "EXAMPLE",
+      "REPLACEME",
+      "YOUR_KEY",
+      "xxxx",
+      "1234"
+    ]
+  },
+  {
+    "id": "aws_secret_key",
+    "name": "AWS Secret Access Key",
+    "severity": "CRITICAL",
+    "regex": "aws[_\\-\\s.]{0,5}secret[_\\-\\s.]{0,5}(access[_\\-\\s.]{0,5})?key[\\s\"'=:]{1,5}([A-Za-z0-9/+=]{40})",
+    "flags": "i",
+    "capture_group": 2,
+    "mitre": "T1552.001",
+    "false_positive_hints": [
+      "EXAMPLE",
+      "REPLACEME"
+    ]
+  },
+  {
+    "id": "aws_mws_key",
+    "name": "AWS MWS Key",
+    "severity": "HIGH",
+    "regex": "amzn\\.mws\\.[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+    "flags": "i",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "aws_session_token",
+    "name": "AWS Session Token",
+    "severity": "CRITICAL",
+    "regex": "(aws_session_token|session_token)[\\s\"'=:]{1,5}([A-Za-z0-9/+=]{100,})",
+    "flags": "i",
+    "capture_group": 2,
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "gcp_api_key",
+    "name": "GCP API Key",
+    "severity": "CRITICAL",
+    "regex": "AIza[0-9A-Za-z\\-_]{35}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": [
+      "EXAMPLE"
+    ]
+  },
+  {
+    "id": "gcp_service_account",
+    "name": "GCP Service Account Key",
+    "severity": "CRITICAL",
+    "regex": "\"type\"\\s*:\\s*\"service_account\"",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "gcp_oauth_client",
+    "name": "GCP OAuth Client Secret",
+    "severity": "HIGH",
+    "regex": "[0-9]+-[0-9A-Za-z_]{32}\\.apps\\.googleusercontent\\.com",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "azure_client_secret",
+    "name": "Azure Client Secret",
+    "severity": "CRITICAL",
+    "regex": "(azure[_\\-\\s]?(client|ad|tenant)[_\\-\\s]?secret|AZURE_CLIENT_SECRET)[\\s\"'=:]{1,5}([A-Za-z0-9~._\\-]{34,40})",
+    "flags": "i",
+    "capture_group": 3,
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "azure_storage_key",
+    "name": "Azure Storage Account Key",
+    "severity": "CRITICAL",
+    "regex": "DefaultEndpointsProtocol=https?;AccountName=[^;]+;AccountKey=[A-Za-z0-9+/=]{88}",
+    "flags": "i",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "github_pat_classic",
+    "name": "GitHub Personal Access Token (Classic)",
+    "severity": "CRITICAL",
+    "regex": "ghp_[A-Za-z0-9]{36}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "github_pat_fine",
+    "name": "GitHub Fine-Grained PAT",
+    "severity": "CRITICAL",
+    "regex": "github_pat_[A-Za-z0-9_]{82}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "github_oauth",
+    "name": "GitHub OAuth Token",
+    "severity": "CRITICAL",
+    "regex": "gho_[A-Za-z0-9]{36}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "github_app_token",
+    "name": "GitHub App Token",
+    "severity": "CRITICAL",
+    "regex": "(ghu|ghs|ghr)_[A-Za-z0-9]{36}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "github_token_legacy",
+    "name": "GitHub Token (Legacy Format)",
+    "severity": "HIGH",
+    "regex": "(github|gh)[_\\-\\s.]{0,5}(token|secret|key|auth)[\\s\"'=:]{1,5}([a-f0-9]{40})",
+    "flags": "i",
+    "capture_group": 3,
+    "mitre": "T1552.001",
+    "false_positive_hints": [
+      "EXAMPLE",
+      "test"
+    ]
+  },
+  {
+    "id": "gitlab_pat",
+    "name": "GitLab Personal Access Token",
+    "severity": "CRITICAL",
+    "regex": "glpat-[A-Za-z0-9\\-_]{20}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "gitlab_runner_token",
+    "name": "GitLab Runner Registration Token",
+    "severity": "HIGH",
+    "regex": "GR1348941[A-Za-z0-9_\\-]{20}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "stripe_secret_key",
+    "name": "Stripe Secret Key",
+    "severity": "CRITICAL",
+    "regex": "sk_(live|test)_[0-9a-zA-Z]{24,99}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": [
+      "test_fake",
+      "example"
+    ]
+  },
+  {
+    "id": "stripe_restricted_key",
+    "name": "Stripe Restricted Key",
+    "severity": "HIGH",
+    "regex": "rk_(live|test)_[0-9a-zA-Z]{24,99}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "stripe_publishable_key",
+    "name": "Stripe Publishable Key",
+    "severity": "LOW",
+    "regex": "pk_(live|test)_[0-9a-zA-Z]{24,99}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "twilio_account_sid",
+    "name": "Twilio Account SID",
+    "severity": "HIGH",
+    "regex": "AC[a-f0-9]{32}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "twilio_auth_token",
+    "name": "Twilio Auth Token",
+    "severity": "CRITICAL",
+    "regex": "twilio[_\\-\\s.]{0,5}(auth[_\\-]?token|token)[\\s\"'=:]{1,5}([a-f0-9]{32})",
+    "flags": "i",
+    "capture_group": 2,
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "sendgrid_api_key",
+    "name": "SendGrid API Key",
+    "severity": "CRITICAL",
+    "regex": "SG\\.[A-Za-z0-9_\\-]{22}\\.[A-Za-z0-9_\\-]{43}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "mailgun_api_key",
+    "name": "Mailgun API Key",
+    "severity": "CRITICAL",
+    "regex": "key-[0-9a-f]{32}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "mailchimp_api_key",
+    "name": "Mailchimp API Key",
+    "severity": "HIGH",
+    "regex": "[0-9a-f]{32}-us[0-9]{1,2}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "slack_bot_token",
+    "name": "Slack Bot Token",
+    "severity": "CRITICAL",
+    "regex": "xoxb-[0-9]{10,13}-[0-9]{10,13}-[A-Za-z0-9]{24}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "slack_user_token",
+    "name": "Slack User Token",
+    "severity": "CRITICAL",
+    "regex": "xoxp-[0-9]{10,13}-[0-9]{10,13}-[0-9]{10,13}-[a-f0-9]{32}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "slack_webhook",
+    "name": "Slack Incoming Webhook",
+    "severity": "HIGH",
+    "regex": "https://hooks\\.slack\\.com/services/T[A-Z0-9]{8,10}/B[A-Z0-9]{8,10}/[A-Za-z0-9]{24}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "slack_app_token",
+    "name": "Slack App-Level Token",
+    "severity": "CRITICAL",
+    "regex": "xapp-[0-9]-[A-Z0-9]{10,13}-[0-9]{10,13}-[a-f0-9]{64}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "discord_bot_token",
+    "name": "Discord Bot Token",
+    "severity": "CRITICAL",
+    "regex": "[MN][A-Za-z0-9]{23}\\.[A-Za-z0-9_\\-]{6}\\.[A-Za-z0-9_\\-]{27,38}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "discord_webhook",
+    "name": "Discord Webhook URL",
+    "severity": "HIGH",
+    "regex": "https://discord(?:app)?\\.com/api/webhooks/[0-9]{17,20}/[A-Za-z0-9_\\-]{68}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "npm_token",
+    "name": "npm Access Token",
+    "severity": "HIGH",
+    "regex": "npm_[A-Za-z0-9]{36}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "npm_auth_token_legacy",
+    "name": "npm Auth Token (Legacy UUID)",
+    "severity": "HIGH",
+    "regex": "(npm[_\\-\\s]?(auth[_\\-]?)?token)[\\s\"'=:]{1,5}([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})",
+    "flags": "i",
+    "capture_group": 3,
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "rsa_private_key",
+    "name": "RSA Private Key",
+    "severity": "CRITICAL",
+    "regex": "-----BEGIN RSA PRIVATE KEY-----",
+    "flags": "",
+    "mitre": "T1552.004",
+    "false_positive_hints": [
+      "EXAMPLE",
+      "test"
+    ]
+  },
+  {
+    "id": "ec_private_key",
+    "name": "EC Private Key",
+    "severity": "CRITICAL",
+    "regex": "-----BEGIN EC PRIVATE KEY-----",
+    "flags": "",
+    "mitre": "T1552.004",
+    "false_positive_hints": []
+  },
+  {
+    "id": "openssh_private_key",
+    "name": "OpenSSH Private Key",
+    "severity": "CRITICAL",
+    "regex": "-----BEGIN OPENSSH PRIVATE KEY-----",
+    "flags": "",
+    "mitre": "T1552.004",
+    "false_positive_hints": []
+  },
+  {
+    "id": "pgp_private_key",
+    "name": "PGP Private Key Block",
+    "severity": "CRITICAL",
+    "regex": "-----BEGIN PGP PRIVATE KEY BLOCK-----",
+    "flags": "",
+    "mitre": "T1552.004",
+    "false_positive_hints": []
+  },
+  {
+    "id": "pkcs8_private_key",
+    "name": "PKCS8 Private Key",
+    "severity": "CRITICAL",
+    "regex": "-----BEGIN PRIVATE KEY-----",
+    "flags": "",
+    "mitre": "T1552.004",
+    "false_positive_hints": []
+  },
+  {
+    "id": "jwt",
+    "name": "JSON Web Token",
+    "severity": "HIGH",
+    "regex": "eyJ[A-Za-z0-9_\\-]{10,}\\.[A-Za-z0-9_\\-]{10,}\\.[A-Za-z0-9_\\-]{10,}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": [
+      "eyJleGFtcGxl",
+      "example"
+    ]
+  },
+  {
+    "id": "jwt_secret",
+    "name": "JWT Secret in Config",
+    "severity": "CRITICAL",
+    "regex": "(jwt[_\\-\\s]?secret|jwt[_\\-\\s]?key|token[_\\-\\s]?secret)[\\s\"'=:]{1,5}([A-Za-z0-9!@#$%^&*()_+\\-=\\[\\]{}|;',./]{16,})",
+    "flags": "i",
+    "capture_group": 2,
+    "mitre": "T1552.001",
+    "false_positive_hints": [
+      "EXAMPLE",
+      "changeme",
+      "secret"
+    ]
+  },
+  {
+    "id": "db_connection_string",
+    "name": "Database Connection String",
+    "severity": "CRITICAL",
+    "regex": "(postgres|postgresql|mysql|mongodb|mssql|redis|amqp|rabbitmq):\\/\\/[^:@\\s]+:[^:@\\s]+@[^\\s\"']+",
+    "flags": "i",
+    "mitre": "T1552.001",
+    "false_positive_hints": [
+      "user:password@",
+      "username:password@",
+      "root:root@",
+      "admin:admin@",
+      "localhost"
+    ]
+  },
+  {
+    "id": "mongodb_srv",
+    "name": "MongoDB SRV Connection",
+    "severity": "CRITICAL",
+    "regex": "mongodb\\+srv:\\/\\/[^:@\\s]+:[^:@\\s]+@[^\\s\"']+",
+    "flags": "i",
+    "mitre": "T1552.001",
+    "false_positive_hints": [
+      "username:password@"
+    ]
+  },
+  {
+    "id": "firebase_api_key",
+    "name": "Firebase API Key",
+    "severity": "HIGH",
+    "regex": "(firebase[_\\-\\s]?api[_\\-\\s]?key|apiKey)[\\s\"'=:]{1,5}(AIza[0-9A-Za-z\\-_]{35})",
+    "flags": "i",
+    "capture_group": 2,
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "firebase_config",
+    "name": "Firebase Config Object",
+    "severity": "MEDIUM",
+    "regex": "firebaseConfig\\s*=\\s*\\{",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "heroku_api_key",
+    "name": "Heroku API Key",
+    "severity": "HIGH",
+    "regex": "[hH]eroku[_\\-\\s.]{0,5}[aA][pP][iI][_\\-\\s.]{0,5}[kK][eE][yY][\\s\"'=:]{1,5}[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "terraform_cloud_token",
+    "name": "Terraform Cloud API Token",
+    "severity": "HIGH",
+    "regex": "[A-Za-z0-9]{14}\\.atlasv1\\.[A-Za-z0-9_\\-]{60,70}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "vault_token",
+    "name": "HashiCorp Vault Token",
+    "severity": "CRITICAL",
+    "regex": "hvs\\.[A-Za-z0-9_\\-]{90,}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "vault_batch_token",
+    "name": "HashiCorp Vault Batch Token",
+    "severity": "CRITICAL",
+    "regex": "hvb\\.[A-Za-z0-9_\\-]{100,}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "shopify_secret_key",
+    "name": "Shopify Secret Key",
+    "severity": "CRITICAL",
+    "regex": "shpss_[a-fA-F0-9]{32}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "shopify_access_token",
+    "name": "Shopify Access Token",
+    "severity": "CRITICAL",
+    "regex": "shpat_[a-fA-F0-9]{32}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "square_oauth_token",
+    "name": "Square OAuth Token",
+    "severity": "CRITICAL",
+    "regex": "sq0atp-[0-9A-Za-z\\-_]{22}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "square_secret_key",
+    "name": "Square Secret Key",
+    "severity": "CRITICAL",
+    "regex": "sq0csp-[0-9A-Za-z\\-_]{43}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "paypal_braintree_token",
+    "name": "PayPal/Braintree Access Token",
+    "severity": "CRITICAL",
+    "regex": "access_token\\$production\\$[0-9a-z]{16}\\$[0-9a-f]{32}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "google_oauth_token",
+    "name": "Google OAuth Access Token",
+    "severity": "HIGH",
+    "regex": "ya29\\.[0-9A-Za-z_\\-]{50,}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "openai_api_key",
+    "name": "OpenAI API Key",
+    "severity": "HIGH",
+    "regex": "sk-[A-Za-z0-9]{20}T3BlbkFJ[A-Za-z0-9]{20}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "openai_api_key_v2",
+    "name": "OpenAI API Key (v2 format)",
+    "severity": "HIGH",
+    "regex": "sk-proj-[A-Za-z0-9_\\-]{50,}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "anthropic_api_key",
+    "name": "Anthropic API Key",
+    "severity": "HIGH",
+    "regex": "sk-ant-[A-Za-z0-9_\\-]{90,}",
+    "flags": "",
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "datadog_api_key",
+    "name": "Datadog API Key",
+    "severity": "HIGH",
+    "regex": "(datadog[_\\-\\s]?(api[_\\-]?)?key)[\\s\"'=:]{1,5}([a-f0-9]{32})",
+    "flags": "i",
+    "capture_group": 3,
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "pagerduty_integration_key",
+    "name": "PagerDuty Integration Key",
+    "severity": "HIGH",
+    "regex": "(pagerduty[_\\-\\s]?(integration[_\\-]?)?key)[\\s\"'=:]{1,5}([a-f0-9]{32})",
+    "flags": "i",
+    "capture_group": 3,
+    "mitre": "T1552.001",
+    "false_positive_hints": []
+  },
+  {
+    "id": "basic_auth_in_url",
+    "name": "Credentials in URL",
+    "severity": "HIGH",
+    "regex": "https?:\\/\\/[^:@\\s]{3,}:[^:@\\s]{3,}@[a-zA-Z0-9\\-\\.]+",
+    "flags": "i",
+    "mitre": "T1552.001",
+    "false_positive_hints": [
+      "user:password@",
+      "username:pass@",
+      "admin:admin@"
+    ]
+  },
+  {
+    "id": "generic_secret",
+    "name": "Generic Secret Assignment",
+    "severity": "MEDIUM",
+    "regex": "(?:password|passwd|secret|api[_\\-]?key|auth[_\\-]?token|access[_\\-]?key)[\\s\"']{0,3}[=:][\\s\"']{0,3}(?!\\s*[\"']{0,1}\\s*[\"'<>\\[\\{\\(#])[A-Za-z0-9+/!@#$%^&*()_\\-]{12,}",
+    "flags": "i",
+    "mitre": "T1552.001",
+    "false_positive_hints": [
+      "EXAMPLE",
+      "changeme",
+      "password123",
+      "your_",
+      "insert_",
+      "replace_",
+      "todo",
+      "fixme",
+      "<",
+      ">"
+    ]
+  }
+]

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Sentry</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="shell">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <img src="../icons/icon-32.png" alt="" class="logo" width="20" height="20">
+        <span class="title">Browser Sentry</span>
+      </div>
+      <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Open settings">
+        ⚙
+      </button>
+    </header>
+
+    <!-- Tab Bar -->
+    <nav class="tab-bar" role="tablist">
+      <button class="tab" id="tab-secrets" role="tab" aria-selected="true" aria-controls="panel-secrets">
+        Secrets
+        <span class="badge" id="badge-secrets">0</span>
+      </button>
+      <button class="tab" id="tab-extensions" role="tab" aria-selected="false" aria-controls="panel-extensions">
+        Extensions
+        <span class="badge" id="badge-extensions">0</span>
+      </button>
+    </nav>
+
+    <!-- Secrets Panel -->
+    <section class="panel" id="panel-secrets" role="tabpanel" aria-labelledby="tab-secrets">
+      <div class="panel-toolbar">
+        <span class="scan-url" id="scan-url">Scanning…</span>
+        <button class="text-btn" id="btn-clear-secrets">Clear</button>
+      </div>
+      <div id="secrets-list" class="item-list">
+        <div class="empty-state" id="secrets-empty">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-text">No secrets detected on this page</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Extensions Panel -->
+    <section class="panel hidden" id="panel-extensions" role="tabpanel" aria-labelledby="tab-extensions">
+      <div class="panel-toolbar">
+        <span class="scan-url" id="audit-timestamp">Not yet scanned</span>
+        <button class="text-btn" id="btn-refresh-audit">Scan</button>
+      </div>
+      <div id="extensions-list" class="item-list">
+        <div class="empty-state" id="extensions-empty">
+          <div class="empty-icon">🧩</div>
+          <div class="empty-text">Click Scan to audit installed extensions</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

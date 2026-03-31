@@ -1,0 +1,51 @@
+{
+  "_comment": "Strings that match secret patterns but are known false positives. Applied as pre-filter before reporting.",
+  "global_suppressions": [
+    "EXAMPLE",
+    "REPLACEME",
+    "YOUR_KEY_HERE",
+    "YOUR_SECRET_HERE",
+    "INSERT_KEY",
+    "ADD_YOUR",
+    "PASTE_YOUR",
+    "PUT_YOUR",
+    "placeholder",
+    "xxxxxxxxxxxx",
+    "000000000000",
+    "test_fake_key",
+    "dummy_key",
+    "fake_key",
+    "sample_key",
+    "demo_key",
+    "not_a_real",
+    "change_me",
+    "changeme",
+    "replace_with",
+    "your_api_key",
+    "your_secret",
+    "api_key_here",
+    "secret_here",
+    "token_here"
+  ],
+  "domain_suppressions": {
+    "docs.stripe.com":         [],
+    "stripe.com":              [],
+    "docs.github.com":         [],
+    "developer.github.com":    [],
+    "docs.aws.amazon.com":     ["AKIAIOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"],
+    "docs.openai.com":         [],
+    "platform.openai.com":     []
+  },
+  "pattern_suppressions": {
+    "jwt": [
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0"
+    ],
+    "generic_secret": [
+      "password123",
+      "admin123",
+      "test1234",
+      "letmein",
+      "welcome1"
+    ]
+  }
+}

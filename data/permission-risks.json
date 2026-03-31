@@ -1,0 +1,76 @@
+{
+  "permissions": {
+    "nativeMessaging":      { "score": 40, "tier": "CRITICAL", "reason": "Can communicate with native OS binaries — primary exfiltration vector for malicious extensions" },
+    "debugger":             { "score": 40, "tier": "CRITICAL", "reason": "Full debugger access to any tab — can intercept, modify, and exfiltrate all page data" },
+    "proxy":                { "score": 40, "tier": "CRITICAL", "reason": "Can redirect all browser traffic through an attacker-controlled proxy" },
+    "webRequestBlocking":   { "score": 30, "tier": "HIGH",     "reason": "Can intercept and modify requests/responses in real time — credential theft vector" },
+    "webRequest":           { "score": 20, "tier": "HIGH",     "reason": "Can observe all network requests including auth headers and cookies" },
+    "clipboardRead":        { "score": 20, "tier": "HIGH",     "reason": "Can silently read clipboard — passwords and keys frequently pass through clipboard" },
+    "clipboardWrite":       { "score": 10, "tier": "MEDIUM",   "reason": "Can overwrite clipboard — clipboard hijacking for crypto addresses" },
+    "history":              { "score": 10, "tier": "MEDIUM",   "reason": "Full browsing history access — user profiling and tracking" },
+    "cookies":              { "score": 15, "tier": "MEDIUM",   "reason": "Can read session cookies — session hijacking" },
+    "tabs":                 { "score": 8,  "tier": "MEDIUM",   "reason": "Can enumerate open tabs and their URLs — user activity surveillance" },
+    "bookmarks":            { "score": 5,  "tier": "MEDIUM",   "reason": "Can read/modify bookmarks — minor privacy risk" },
+    "downloads":            { "score": 8,  "tier": "MEDIUM",   "reason": "Can initiate and monitor downloads" },
+    "geolocation":          { "score": 10, "tier": "MEDIUM",   "reason": "Can access physical location" },
+    "notifications":        { "score": 2,  "tier": "LOW",      "reason": "Can send notifications — used in notification spam campaigns" },
+    "storage":              { "score": 2,  "tier": "LOW",      "reason": "Local storage access — low risk, nearly universal" },
+    "identity":             { "score": 15, "tier": "MEDIUM",   "reason": "Can request OAuth tokens for Google accounts" },
+    "contentSettings":      { "score": 10, "tier": "MEDIUM",   "reason": "Can change per-site content permissions" },
+    "management":           { "score": 8,  "tier": "MEDIUM",   "reason": "Can read info about other extensions — supply chain reconnaissance" },
+    "privacy":              { "score": 8,  "tier": "MEDIUM",   "reason": "Can modify browser privacy settings" },
+    "browsingData":         { "score": 5,  "tier": "MEDIUM",   "reason": "Can delete browsing data including saved passwords" },
+    "declarativeNetRequest": { "score": 5, "tier": "LOW",      "reason": "Can block/redirect requests declaratively — less powerful than webRequest" },
+    "activeTab":            { "score": 3,  "tier": "LOW",      "reason": "Temporary access to active tab — limited scope" },
+    "scripting":            { "score": 10, "tier": "MEDIUM",   "reason": "Can inject scripts into pages" },
+    "contextMenus":         { "score": 1,  "tier": "LOW",      "reason": "Context menu items — minimal risk" },
+    "alarms":               { "score": 1,  "tier": "LOW",      "reason": "Scheduling alarms — minimal risk" }
+  },
+  "host_permissions": {
+    "<all_urls>":           { "score": 20, "tier": "HIGH",     "reason": "Access to all websites — content scripts and request observation on every site" },
+    "*://*/*":              { "score": 20, "tier": "HIGH",     "reason": "Access to all HTTP/HTTPS sites" },
+    "*://*.google.com/*":   { "score": 5,  "tier": "LOW",      "reason": "Scoped to Google domains" }
+  },
+  "compound_risks": [
+    {
+      "id": "native_messaging_plus_network",
+      "permissions": ["nativeMessaging", "webRequest"],
+      "bonus_score": 30,
+      "reason": "nativeMessaging + network observation = can exfiltrate intercepted credentials to local binary with no network trace in browser"
+    },
+    {
+      "id": "native_messaging_all_urls",
+      "permissions": ["nativeMessaging"],
+      "host_permissions": ["<all_urls>"],
+      "bonus_score": 25,
+      "reason": "nativeMessaging + <all_urls> = can extract data from any site and pass to native binary"
+    },
+    {
+      "id": "debugger_all_urls",
+      "permissions": ["debugger"],
+      "host_permissions": ["<all_urls>"],
+      "bonus_score": 30,
+      "reason": "Full debugger access to every website — can extract passwords from password manager pages"
+    },
+    {
+      "id": "cookies_and_webrequest",
+      "permissions": ["cookies", "webRequest"],
+      "host_permissions": ["<all_urls>"],
+      "bonus_score": 20,
+      "reason": "Cookies + request interception + all URLs = complete session hijacking capability"
+    }
+  ],
+  "staleness_penalties": {
+    "days_threshold": 365,
+    "score": 10,
+    "reason": "No updates in over a year — unpatched vulnerabilities, possible abandoned supply chain risk"
+  },
+  "mv2_penalty": {
+    "score": 10,
+    "reason": "Manifest V2 extension — broader attack surface, will lose browser support"
+  },
+  "anonymous_publisher_penalty": {
+    "score": 5,
+    "reason": "No homepage or support URL — unverified publisher"
+  }
+}
